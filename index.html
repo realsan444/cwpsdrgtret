@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CWPS Admin Form</title>
+<style>
+    body {
+        background: linear-gradient(135deg, #0f0f0f, #1b1b1b);
+        font-family: 'Poppins', sans-serif;
+        color: #fff;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+    .form-container {
+        background: rgba(30, 30, 30, 0.9);
+        border-radius: 20px;
+        padding: 30px;
+        max-width: 600px;
+        width: 100%;
+        box-shadow: 0 0 20px rgba(0, 255, 200, 0.2);
+        animation: fadeIn 0.8s ease;
+    }
+    h1 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 28px;
+        background: linear-gradient(90deg, #ff00ff, #00ffff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .question {
+        margin-bottom: 20px;
+    }
+    .question p {
+        margin-bottom: 8px;
+    }
+    .radio-group {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    .radio-option {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #222;
+        padding: 8px 14px;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    .radio-option:hover {
+        background: #333;
+        box-shadow: 0 0 10px rgba(0, 255, 200, 0.5);
+    }
+    .radio-option input {
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        border: 2px solid #00ffff;
+        border-radius: 50%;
+        position: relative;
+        transition: all 0.3s ease;
+    }
+    .radio-option input:checked {
+        background: #00ffff;
+        box-shadow: 0 0 5px #00ffff;
+    }
+    input[type="text"], textarea {
+        width: 100%;
+        padding: 10px;
+        border-radius: 10px;
+        border: none;
+        background: #111;
+        color: #fff;
+        font-size: 14px;
+        margin-top: 5px;
+        transition: all 0.3s ease;
+    }
+    input[type="text"]:focus, textarea:focus {
+        outline: none;
+        background: #1b1b1b;
+        box-shadow: 0 0 8px rgba(0, 255, 200, 0.5);
+    }
+    button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 50px;
+        background: linear-gradient(90deg, #ff00ff, #00ffff);
+        color: #fff;
+        font-size: 16px;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+    button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 15px rgba(0, 255, 200, 0.5);
+    }
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(20px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* Notification Styles */
+    .notification {
+        position: fixed;
+        top: -100px;
+        right: 20px;
+        background: linear-gradient(135deg, #ff00ff, #00ffff);
+        color: #fff;
+        padding: 15px 20px;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0, 255, 200, 0.6);
+        font-size: 18px;
+        font-weight: bold;
+        z-index: 9999;
+        opacity: 0;
+        transform: scale(0.9);
+        transition: all 0.6s ease;
+    }
+    .notification.show {
+        top: 20px;
+        opacity: 1;
+        transform: scale(1);
+    }
+</style>
+</head>
+<body>
+
+<div class="form-container">
+    <h1>CWPS Admin Application</h1>
+    <form id="cwpsForm">
+        <div class="question">
+            <p>what is your name and what class you from CELLELELE</p>
+            <input type="text" name="name" required>
+        </div>
+        <div class="question">
+            <p>discord user/display, include both if you have a display.</p>
+            <input type="text" name="discord" required>
+        </div>
+        <div class="question">
+            <p>why do you want admin</p>
+            <textarea name="reason" rows="3" required></textarea>
+        </div>
+
+        <div class="question">
+            <p>how active are you</p>
+            <div class="radio-group">
+                <label class="radio-option"><input type="radio" name="active" value="Daily" required> daily</label>
+                <label class="radio-option"><input type="radio" name="active" value="Weekly"> weekly</label>
+                <label class="radio-option"><input type="radio" name="active" value="Rarely"> rarely</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>are you ok with helping new members</p>
+            <div class="radio-group">
+                <label class="radio-option"><input type="radio" name="help" value="Yes" required> yes</label>
+                <label class="radio-option"><input type="radio" name="help" value="No"> no</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>do you have past experience</p>
+            <div class="radio-group">
+                <label class="radio-option"><input type="radio" name="experience" value="Yes" required> yes</label>
+                <label class="radio-option"><input type="radio" name="experience" value="No"> no</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>are you familiar with cwps rules</p>
+            <div class="radio-group">
+                <label class="radio-option"><input type="radio" name="rules" value="Yes" required> yes</label>
+                <label class="radio-option"><input type="radio" name="rules" value="No"> no</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>can you handle conflicts calmly</p>
+            <div class="radio-group">
+                <label class="radio-option"><input type="radio" name="conflict" value="Yes" required> yes</label>
+                <label class="radio-option"><input type="radio" name="conflict" value="No"> no</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>are you good at teamwork</p>
+            <div class="radio-group">
+                <label class="radio-option"><input type="radio" name="teamwork" value="Yes" required> yes</label>
+                <label class="radio-option"><input type="radio" name="teamwork" value="No"> no</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>do you accept feedback</p>
+            <div class="radio-group">
+                <label class="radio-option"><input type="radio" name="feedback" value="Yes" required> yes</label>
+                <label class="radio-option"><input type="radio" name="feedback" value="No"> no</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>how do you deal with trolls</p>
+            <textarea name="trolls" rows="3" required></textarea>
+        </div>
+
+        <div class="question">
+            <p>anything else we should know</p>
+            <textarea name="extra" rows="3"></textarea>
+        </div>
+
+        <button type="submit">Submit Application</button>
+    </form>
+</div>
+
+<div id="notification" class="notification">YOUR ALL DONE SKIBIDI TOILET CWPS HEHE</div>
+
+<script>
+document.getElementById('cwpsForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+
+    const embedFields = [];
+    formData.forEach((value, key) => {
+        embedFields.push({ name: key.charAt(0).toUpperCase() + key.slice(1), value: value || "N/A", inline: false });
+    });
+
+    const webhookPayload = {
+        embeds: [{
+            title: "📋 New CWPS Admin Application",
+            color: 0x00ffff,
+            fields: embedFields,
+            footer: { text: "CWPS Admin Form" },
+            timestamp: new Date()
+        }]
+    };
+
+    const webhookURL = "https://discord.com/api/webhooks/1404751541595930644/r9DHdoFidObyDoX1P-pstc_CdY1AUZe8HEkQBjO4ySmhMOypt2w4OSXnJpEbiMHe5qnr"; // Replace with your webhook
+
+    fetch(webhookURL, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(webhookPayload)
+    }).then(res => {
+        if (res.ok) {
+            this.reset();
+            showNotification();
+        } else {
+            alert("Error submitting application.");
+        }
+    });
+});
+
+function showNotification() {
+    const notif = document.getElementById('notification');
+    notif.classList.add('show');
+    setTimeout(() => {
+        notif.classList.remove('show');
+    }, 4000);
+}
+</script>
+</body>
+</html>
